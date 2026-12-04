@@ -1,0 +1,287 @@
+{
+  "uuid": "dfa383ab-e249-49f9-806b-e7b55914ab08",
+  "lastMigration": 33,
+  "name": "API Backend Central de Reservas - Reservas Gourmet",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "1fbe58af-345b-4168-910f-8c19305c1740",
+      "type": "http",
+      "documentation": "Obtener listado completo de reservas de mesas",
+      "method": "get",
+      "endpoint": "api/reservas",
+      "responses": [
+        {
+          "uuid": "bad17b1c-48d0-4e0c-9955-56a5afb7f9e2",
+          "body": "[\n  {\n    \"id\": \"RES-201\",\n    \"clienteRut\": \"18543210-4\",\n    \"clienteTelefono\": \"+56987654321\",\n    \"clienteNombre\": \"Valentina\",\n    \"clienteApellido\": \"Soto\",\n    \"restaurante\": \"Restaurante Italia\",\n    \"fecha\": \"2026-12-10\",\n    \"horaReserva\": \"13:30\",\n    \"tipoComida\": \"ALMUERZO\",\n    \"numeroPersonas\": 4,\n    \"consumoBasePersona\": 18000,\n    \"estado\": \"CONFIRMADA\",\n    \"numeroMesaInterna\": \"Mesa 12 - Terraza Norte\",\n    \"garzonAsignado\": \"Marco Rossi\",\n    \"notasCocinaInternas\": \"Mesa preferencial cliente frecuente corporativo\",\n    \"codigoSucursal\": \"RG-ITA-01\"\n  },\n  {\n    \"id\": \"RES-202\",\n    \"clienteRut\": \"16234987-K\",\n    \"clienteTelefono\": \"+56991234567\",\n    \"clienteNombre\": \"Sebastian\",\n    \"clienteApellido\": \"Morales\",\n    \"restaurante\": \"Parrilla Argentina\",\n    \"fecha\": \"2026-12-10\",\n    \"horaReserva\": \"20:30\",\n    \"tipoComida\": \"CENA\",\n    \"numeroPersonas\": 6,\n    \"consumoBasePersona\": 25000,\n    \"estado\": \"PENDIENTE\",\n    \"numeroMesaInterna\": \"Mesa 04 - Salon VIP\",\n    \"garzonAsignado\": \"Lucas Benitez\",\n    \"notasCocinaInternas\": \"Solicita termino tres cuartos y descorche autorizado\",\n    \"codigoSucursal\": \"RG-ARG-03\"\n  },\n  {\n    \"id\": \"RES-203\",\n    \"clienteRut\": \"20456789-1\",\n    \"clienteTelefono\": \"+56976543210\",\n    \"clienteNombre\": \"Daniela\",\n    \"clienteApellido\": \"Herrera\",\n    \"restaurante\": \"Sazón Mexicana\",\n    \"fecha\": \"2026-12-11\",\n    \"horaReserva\": \"09:30\",\n    \"tipoComida\": \"DESAYUNO\",\n    \"numeroPersonas\": 2,\n    \"consumoBasePersona\": 12000,\n    \"estado\": \"CONFIRMADA\",\n    \"numeroMesaInterna\": \"Mesa 07 - Salon Principal\",\n    \"garzonAsignado\": \"Sofia Mendez\",\n    \"notasCocinaInternas\": \"Sin picante en salsas de cortesia\",\n    \"codigoSucursal\": \"RG-MEX-02\"\n  },\n  {\n    \"id\": \"RES-204\",\n    \"clienteRut\": \"19111222-3\",\n    \"clienteTelefono\": \"+56965432198\",\n    \"clienteNombre\": \"Matias\",\n    \"clienteApellido\": \"Contreras\",\n    \"restaurante\": \"Cocina Asia\",\n    \"fecha\": \"2026-12-11\",\n    \"horaReserva\": \"21:00\",\n    \"tipoComida\": \"CENA\",\n    \"numeroPersonas\": 3,\n    \"consumoBasePersona\": 22000,\n    \"estado\": \"REALIZADA\",\n    \"numeroMesaInterna\": \"Mesa 02 - Barra Tatami\",\n    \"garzonAsignado\": \"Kenji Sato\",\n    \"notasCocinaInternas\": \"Alergia severa al mani reportada en recepcion\",\n    \"codigoSucursal\": \"RG-ASI-04\"\n  }\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Listado de reservas recuperado exitosamente.",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "564a1cd4-c716-4d72-93ba-5db843bfa6ec",
+          "body": "{\n  \"statusCode\": 404,\n  \"message\": \"Recurso no encontrado\",\n  \"error\": \"Not Found\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "Error interno del servidor central gastronómico.",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "2eb57be1-ad82-4dcf-9d2b-4679be8fdfcb",
+      "type": "http",
+      "documentation": "Obtener el detalle de una reserva por ID",
+      "method": "get",
+      "endpoint": "api/reservas/:id",
+      "responses": [
+        {
+          "uuid": "e119a390-e19c-4c4f-a07e-ae166d6be81f",
+          "body": "{\n  \"id\": \"RES-201\",\n  \"clienteRut\": \"18543210-4\",\n  \"clienteTelefono\": \"+56987654321\",\n  \"clienteNombre\": \"Valentina\",\n  \"clienteApellido\": \"Soto\",\n  \"restaurante\": \"Restaurante Italia\",\n  \"fecha\": \"2026-12-10\",\n  \"horaReserva\": \"13:30\",\n  \"tipoComida\": \"ALMUERZO\",\n  \"numeroPersonas\": 4,\n  \"consumoBasePersona\": 18000,\n  \"estado\": \"CONFIRMADA\",\n  \"numeroMesaInterna\": \"Mesa 12 - Terraza Norte\",\n  \"garzonAsignado\": \"Marco Rossi\",\n  \"notasCocinaInternas\": \"Mesa preferencial cliente frecuente corporativo\",\n  \"codigoSucursal\": \"RG-ITA-01\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Detalle de la reserva recuperado exitosamente.",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "RES-201",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ee2b879c-9052-478f-8e17-e8e528481058",
+          "body": "{\"id\":\"RES-202\",\"clienteRut\":\"16234987-K\",\"clienteTelefono\":\"+56991234567\",\"clienteNombre\":\"Sebastian\",\"clienteApellido\":\"Morales\",\"restaurante\":\"Parrilla Argentina\",\"fecha\":\"2026-12-10\",\"horaReserva\":\"20:30\",\"tipoComida\":\"CENA\",\"numeroPersonas\":6,\"consumoBasePersona\":25000,\"estado\":\"PENDIENTE\",\"numeroMesaInterna\":\"Mesa 04 - Salon VIP\",\"garzonAsignado\":\"Lucas Benitez\",\"notasCocinaInternas\":\"Solicita termino tres cuartos y descorche autorizado\",\"codigoSucursal\":\"RG-ARG-03\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Detalle de la reserva recuperado exitosamente. (copy)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "RES-202",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9f02efbb-ad45-408c-973e-5f77b76d7322",
+          "body": "{\"id\":\"RES-203\",\"clienteRut\":\"20456789-1\",\"clienteTelefono\":\"+56976543210\",\"clienteNombre\":\"Daniela\",\"clienteApellido\":\"Herrera\",\"restaurante\":\"Sazón Mexicana\",\"fecha\":\"2026-12-11\",\"horaReserva\":\"09:30\",\"tipoComida\":\"DESAYUNO\",\"numeroPersonas\":2,\"consumoBasePersona\":12000,\"estado\":\"CONFIRMADA\",\"numeroMesaInterna\":\"Mesa 07 - Salon Principal\",\"garzonAsignado\":\"Sofia Mendez\",\"notasCocinaInternas\":\"Sin picante en salsas de cortesia\",\"codigoSucursal\":\"RG-MEX-02\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Detalle de la reserva recuperado exitosamente. (copy) (copy)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "RES-203",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9f5d7220-5d3d-47d2-aadb-9c16e9e5c37a",
+          "body": "{\"id\":\"RES-204\",\"clienteRut\":\"19111222-3\",\"clienteTelefono\":\"+56965432198\",\"clienteNombre\":\"Matias\",\"clienteApellido\":\"Contreras\",\"restaurante\":\"Cocina Asia\",\"fecha\":\"2026-12-11\",\"horaReserva\":\"21:00\",\"tipoComida\":\"CENA\",\"numeroPersonas\":3,\"consumoBasePersona\":22000,\"estado\":\"REALIZADA\",\"numeroMesaInterna\":\"Mesa 02 - Barra Tatami\",\"garzonAsignado\":\"Kenji Sato\",\"notasCocinaInternas\":\"Alergia severa al mani reportada en recepcion\",\"codigoSucursal\":\"RG-ASI-04\"}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Detalle de la reserva recuperado exitosamente. (copy) (copy) (copy)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "RES-204",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c3e9e395-3896-44d4-b653-45fcf28d426d",
+          "body": "{\n  \"statusCode\": 404,\n  \"message\": \"Recurso no encontrado\",\n  \"error\": \"Not Found\"\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "Reserva no encontrada con el identificador provisto.",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "1fbe58af-345b-4168-910f-8c19305c1740"
+    },
+    {
+      "type": "route",
+      "uuid": "2eb57be1-ad82-4dcf-9d2b-4679be8fdfcb"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
